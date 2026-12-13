@@ -1,0 +1,32 @@
+{
+	auto_https off
+	admin off
+	frankenphp
+	order php_server before file_server
+}
+
+:{$PORT:10000} {
+	root * /app/public
+
+	encode zstd br gzip
+
+	# Block access to hidden/sensitive files
+	@blocked {
+		path /.env* /.git* /composer.* /package*.json /artisan
+	}
+	respond @blocked 403
+
+	# Long-term immutable cache for fingerprinted Vite assets and static 3D/media assets
+	@immutable {
+		path /build/* /assets/*
+	}
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	php_server
+
+	log {
+		output stdout
+		format console
+		level WARN
+	}
+}

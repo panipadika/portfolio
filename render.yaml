@@ -1,0 +1,60 @@
+# Render Blueprint for panipadika/portfolio (Laravel 13 + Inertia React 19 + Three.js)
+# Deploy via Render Dashboard -> New -> Blueprint -> Connect GitHub repo
+
+services:
+  - type: web
+    name: panipadika-portfolio
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: Pani Padika Portfolio
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        sync: false
+      - key: APP_KEY
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_DATABASE
+        value: portfolio_db
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # Khusus Aiven MySQL: isi base64 dari file ca.pem (biarkan kosong jika pakai TiDB Cloud)
+      - key: DB_SSL_CA_BASE64
+        value: ""
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: local
+      - key: FORTIFY_REGISTRATION
+        value: "false"
+      - key: RUN_MIGRATIONS
+        value: "true"
+      # Aman dibiarkan true: entrypoint hanya menjalankan seeder jika tabel users masih kosong
+      - key: RUN_INITIAL_SEED
+        value: "true"
+      - key: ADMIN_INITIAL_PASSWORD
+        sync: false
